@@ -11,6 +11,7 @@ import casper from './assets/casper.png'
 import polima from './assets/polima.png'
 import jquiles from './assets/jquiles.png'
 import yanblock from './assets/yanblock.png'
+import fernando from './assets/fernando.png'
 import enekoModelNavbarUrl from './assets/Eneko2.glb?url'
 import enekoModelSectionUrl from './assets/Eneko3.glb?url'
 
