@@ -161,24 +161,6 @@ function App() {
             <main className="app-main">
               <section id="hero" className="hero hero-cards">
                 <TiltedCard
-                  imageSrc={peluqueriaHero}
-                  altText="Cliente en peluquería"
-                  captionText="Reserva tu cita hoy"
-                  containerHeight="320px"
-                  containerWidth="320px"
-                  imageHeight="320px"
-                  imageWidth="320px"
-                  rotateAmplitude={30}
-                  scaleOnHover={1.15}
-                  showMobileWarning={false}
-                  showTooltip={true}
-                  displayOverlayContent={true}
-                  overlayContent={
-                    <p className="tilted-card-demo-text">@Enekobarber</p>
-                  }
-                />
-
-                <TiltedCard
                   imageSrc={fernando}
                   altText="Cliente en peluquería"
                   captionText="Reserva tu cita hoy"
@@ -193,6 +175,24 @@ function App() {
                   displayOverlayContent={true}
                   overlayContent={
                     <p className="tilted-card-demo-text">@luisfer12311</p>
+                  }
+                />
+
+                <TiltedCard
+                  imageSrc={peluqueriaHero}
+                  altText="Cliente en peluquería"
+                  captionText="Reserva tu cita hoy"
+                  containerHeight="320px"
+                  containerWidth="320px"
+                  imageHeight="320px"
+                  imageWidth="320px"
+                  rotateAmplitude={30}
+                  scaleOnHover={1.15}
+                  showMobileWarning={false}
+                  showTooltip={true}
+                  displayOverlayContent={true}
+                  overlayContent={
+                    <p className="tilted-card-demo-text">@Enekobarber</p>
                   }
                 />
 
