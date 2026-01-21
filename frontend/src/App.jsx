@@ -172,9 +172,7 @@ function App() {
                   showTooltip={true}
                   displayOverlayContent={true}
                   overlayContent={
-                    <div className="hero-overlay">
-                      Eneko - Barber
-                    </div>
+                    <p className="tilted-card-demo-text">@Enekobarber</p>
                   }
                 />
 
@@ -192,9 +190,7 @@ function App() {
                   showTooltip={true}
                   displayOverlayContent={true}
                   overlayContent={
-                    <div className="hero-overlay">
-                      Eneko - Barber
-                    </div>
+                    <p className="tilted-card-demo-text">@Enekobarber</p>
                   }
                 />
 
@@ -212,9 +208,7 @@ function App() {
                   showTooltip={true}
                   displayOverlayContent={true}
                   overlayContent={
-                    <div className="hero-overlay">
-                      Eneko - Barber
-                    </div>
+                    <p className="tilted-card-demo-text">@Enekobarber</p>
                   }
                 />
               </section>
