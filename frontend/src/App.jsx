@@ -197,7 +197,7 @@ function App() {
                 />
 
                 <TiltedCard
-                  imageSrc={peluqueriaHero}
+                  imageSrc={sebas}
                   altText="Cliente en peluquería"
                   captionText="Reserva tu cita hoy"
                   containerHeight="320px"
