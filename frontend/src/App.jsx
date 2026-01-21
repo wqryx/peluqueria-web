@@ -208,7 +208,7 @@ function App() {
                   showTooltip={true}
                   displayOverlayContent={true}
                   overlayContent={
-                    <p className="tilted-card-demo-text">@Enekobarber</p>
+                    <p className="tilted-card-demo-text">@B.r_zeba_</p>
                   }
                 />
               </section>
