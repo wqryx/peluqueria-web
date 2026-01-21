@@ -157,7 +157,7 @@ function App() {
             </header>
 
             <main className="app-main">
-              <section id="hero" className="hero">
+              <section id="hero" className="hero hero-cards">
                 <TiltedCard
                   imageSrc={peluqueriaHero}
                   altText="Cliente en peluquería"
@@ -178,20 +178,45 @@ function App() {
                   }
                 />
 
-                <div className="hero-text">
-                  <h2>Reserva fácil y rápido</h2>
-                  <p>
-                    Elige el servicio que necesitas, selecciona el horario que prefieras y déjate
-                    cuidar por nuestro equipo de profesionales.
-                  </p>
-                  <ul>
-                    <li>Cortes para mujer, hombre y niñ@s</li>
-                    <li>Color, mechas y balayage</li>
-                    <li>Peinados para eventos especiales</li>
-                    <li>Tratamientos de hidratación y reparación</li>
-                  </ul>
-                  <button className="cta-button">Reservar ahora</button>
-                </div>
+                <TiltedCard
+                  imageSrc={peluqueriaHero}
+                  altText="Cliente en peluquería"
+                  captionText="Reserva tu cita hoy"
+                  containerHeight="320px"
+                  containerWidth="320px"
+                  imageHeight="320px"
+                  imageWidth="320px"
+                  rotateAmplitude={30}
+                  scaleOnHover={1.15}
+                  showMobileWarning={false}
+                  showTooltip={true}
+                  displayOverlayContent={true}
+                  overlayContent={
+                    <div className="hero-overlay">
+                      Eneko - Barber
+                    </div>
+                  }
+                />
+
+                <TiltedCard
+                  imageSrc={peluqueriaHero}
+                  altText="Cliente en peluquería"
+                  captionText="Reserva tu cita hoy"
+                  containerHeight="320px"
+                  containerWidth="320px"
+                  imageHeight="320px"
+                  imageWidth="320px"
+                  rotateAmplitude={30}
+                  scaleOnHover={1.15}
+                  showMobileWarning={false}
+                  showTooltip={true}
+                  displayOverlayContent={true}
+                  overlayContent={
+                    <div className="hero-overlay">
+                      Eneko - Barber
+                    </div>
+                  }
+                />
               </section>
 
               <section id="gallery" className="gallery">
