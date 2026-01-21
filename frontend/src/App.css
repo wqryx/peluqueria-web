@@ -332,6 +332,13 @@
   align-items: center;
 }
 
+.hero.hero-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
 .hero-text h2 {
   font-size: 1.6rem;
   margin-bottom: 0.75rem;
