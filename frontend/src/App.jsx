@@ -318,7 +318,7 @@ function App() {
               </h1>
             </header>
 
-            <div className="location-grid">
+            <div className="location-grid-enhanced">
               <MagicBento 
                 textAutoHide={true}
                 enableStars
@@ -332,20 +332,64 @@ function App() {
                 glowColor="255, 23, 68"
                 disableAnimations={false}
               >
-                <div className="magic-bento-card__content">
-                  <p><strong>Dirección:</strong> ENEKO BARBER, C/ de Luis de Medina, 2, 28805 Alcalá de Henares, Madrid</p>
-                  <p><strong>Teléfono:</strong> <a href="tel:608968152">608 96 81 52</a></p>
-                  <p>
-                    <strong>Horarios:</strong> De lunes a viernes de 10:00 a 14:00 y de 16:30 a 20:30,
-                    sábados de 10:00 a 14:00 y domingos cerrado.
-                  </p>
-                  <p>
-                    <strong>Redes sociales:</strong> Instagram <a href="https://www.instagram.com/enekobarber" target="_blank" rel="noreferrer">@enekobarber</a>
-                  </p>
+                <div className="location-info-enhanced">
+                  <div className="location-item">
+                    <div className="location-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                      </svg>
+                    </div>
+                    <div className="location-text">
+                      <h4>Dirección</h4>
+                      <p>ENEKO BARBER, C/ de Luis de Medina, 2, 28805 Alcalá de Henares, Madrid</p>
+                    </div>
+                  </div>
+
+                  <div className="location-item">
+                    <div className="location-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                      </svg>
+                    </div>
+                    <div className="location-text">
+                      <h4>Teléfono</h4>
+                      <p><a href="tel:608968152">608 96 81 52</a></p>
+                    </div>
+                  </div>
+
+                  <div className="location-item">
+                    <div className="location-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                      </svg>
+                    </div>
+                    <div className="location-text">
+                      <h4>Horarios</h4>
+                      <p>Lunes a Viernes: 10:00 - 14:00 y 16:30 - 20:30</p>
+                      <p>Sábados: 10:00 - 14:00</p>
+                      <p className="closed">Domingos: Cerrado</p>
+                    </div>
+                  </div>
+
+                  <div className="location-item">
+                    <div className="location-icon instagram-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                      </svg>
+                    </div>
+                    <div className="location-text">
+                      <h4>Instagram</h4>
+                      <p><a href="https://www.instagram.com/enekobarber" target="_blank" rel="noreferrer">@enekobarber</a></p>
+                    </div>
+                  </div>
                 </div>
               </MagicBento>
 
-              <div className="location-map">
+              <div className="location-map-enhanced">
                 <iframe
                   title="Ubicación Eneko Barber"
                   src="https://www.google.com/maps?q=ENEKO%20BARBER%2C%20C%2F%20de%20Luis%20de%20Medina%2C%202%2C%2028805%20Alcal%C3%A1%20de%20Henares%2C%20Madrid&output=embed"
