@@ -424,30 +424,26 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2rem;
-  align-items: stretch;
+  align-items: start;
 }
 
 .location-grid-enhanced .card-grid-single {
-  height: 100%;
-  display: flex;
+  height: 450px;
 }
 
 .location-grid-enhanced .card-grid-single .magic-bento-card,
 .location-grid-enhanced .card-grid-single .particle-container {
-  height: 100%;
-  min-height: 420px;
+  height: 450px !important;
+  min-height: 450px !important;
 }
 
 .location-map-enhanced {
-  height: 100%;
-  display: flex;
+  height: 450px;
 }
 
 .location-map-enhanced iframe {
   width: 100%;
-  height: 100%;
-  min-height: 420px;
-  flex: 1;
+  height: 450px !important;
   border: 0;
   border-radius: 24px;
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8);
