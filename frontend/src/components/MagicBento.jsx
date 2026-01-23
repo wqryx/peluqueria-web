@@ -318,13 +318,23 @@ const GlobalSpotlight = ({
     const handleMouseMove = e => {
       if (!spotlightRef.current || !gridRef.current) return;
 
-      const section = gridRef.current.closest('.bento-section');
-      const rect = section?.getBoundingClientRect();
-      const mouseInside =
-        rect && e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
-
-      isInsideSection.current = mouseInside || false;
+      // Check if mouse is inside any magic-bento-card directly
       const cards = gridRef.current.querySelectorAll('.magic-bento-card');
+      let mouseInside = false;
+      
+      cards.forEach(card => {
+        const cardRect = card.getBoundingClientRect();
+        if (
+          e.clientX >= cardRect.left &&
+          e.clientX <= cardRect.right &&
+          e.clientY >= cardRect.top &&
+          e.clientY <= cardRect.bottom
+        ) {
+          mouseInside = true;
+        }
+      });
+
+      isInsideSection.current = mouseInside;
 
       if (!mouseInside) {
         gsap.to(spotlightRef.current, {
