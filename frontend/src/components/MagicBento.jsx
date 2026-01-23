@@ -271,7 +271,7 @@ const ParticleCard = ({
     <div
       ref={cardRef}
       className={`${className} particle-container`}
-      style={{ ...style, position: 'relative', overflow: 'hidden' }}
+      style={{ ...style, position: 'relative', overflow: 'visible', display: 'flex', flexDirection: 'column', flex: 1 }}
     >
       {children}
     </div>
