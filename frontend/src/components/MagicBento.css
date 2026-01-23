@@ -186,4 +186,5 @@
 .bento-section {
   position: relative;
   user-select: none;
+  overflow: visible;
 }
