@@ -298,26 +298,44 @@ function App() {
         </section>
 
         <section id="ubicacion" className="section section-location">
-          <div className="section-inner location-grid">
-            <div className="location-info">
-              <h2>Ubicación y Horarios</h2>
-              <p><strong>Dirección:</strong> ENEKO BARBER, C/ de Luis de Medina, 2, 28805 Alcalá de Henares, Madrid</p>
-              <p><strong>Teléfono:</strong> <a href="tel:608968152">608 96 81 52</a></p>
-              <p>
-                <strong>Horarios:</strong> De lunes a viernes de 10:00 a 14:00 y de 16:30 a 20:30,
-                sábados de 10:00 a 14:00 y domingos cerrado.
-              </p>
-              <p>
-                <strong>Redes sociales:</strong> Instagram <a href="https://www.instagram.com/enekobarber" target="_blank" rel="noreferrer">@enekobarber</a>
-              </p>
-            </div>
+          <div className="section-inner">
+            <header className="services-header">
+              <p className="services-eyebrow">Encuéntranos</p>
+              <h1 className="services-title">
+                <ShinyText
+                  text="Ubicación y Horarios"
+                  speed={2}
+                  delay={0}
+                  color="#b5b5b5"
+                  shineColor="#ffffff"
+                  spread={120}
+                  direction="left"
+                  yoyo={false}
+                  pauseOnHover={false}
+                  disabled={false}
+                />
+              </h1>
+            </header>
 
-            <div className="location-map">
-              <iframe
-                title="Ubicación Eneko Barber"
-                src="https://www.google.com/maps?q=ENEKO%20BARBER%2C%20C%2F%20de%20Luis%20de%20Medina%2C%202%2C%2028805%20Alcal%C3%A1%20de%20Henares%2C%20Madrid&output=embed"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+            <div className="location-grid">
+              <div className="location-info">
+                <p><strong>Dirección:</strong> ENEKO BARBER, C/ de Luis de Medina, 2, 28805 Alcalá de Henares, Madrid</p>
+                <p><strong>Teléfono:</strong> <a href="tel:608968152">608 96 81 52</a></p>
+                <p>
+                  <strong>Horarios:</strong> De lunes a viernes de 10:00 a 14:00 y de 16:30 a 20:30,
+                  sábados de 10:00 a 14:00 y domingos cerrado.
+                </p>
+                <p>
+                  <strong>Redes sociales:</strong> Instagram <a href="https://www.instagram.com/enekobarber" target="_blank" rel="noreferrer">@enekobarber</a>
+                </p>
+              </div>
+
+              <div className="location-map">
+                <iframe
+                  title="Ubicación Eneko Barber"
+                  src="https://www.google.com/maps?q=ENEKO%20BARBER%2C%20C%2F%20de%20Luis%20de%20Medina%2C%202%2C%2028805%20Alcal%C3%A1%20de%20Henares%2C%20Madrid&output=embed"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
           </div>
