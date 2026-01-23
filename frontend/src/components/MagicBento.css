@@ -15,11 +15,12 @@
 .magic-bento-card {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
   position: relative;
   width: 100%;
-  padding: 1.5em;
-  border-radius: 20px;
+  min-height: 380px;
+  padding: 2em;
+  border-radius: 24px;
   border: 1px solid var(--border-color);
   background: var(--background-dark);
   font-weight: 300;
@@ -37,30 +38,78 @@
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
-.magic-bento-card__content {
+/* Enhanced location info styles */
+.location-info-enhanced {
   display: flex;
   flex-direction: column;
-  position: relative;
-  color: #f5f5f5;
-  gap: 0.5rem;
+  gap: 1.5rem;
 }
 
-.magic-bento-card__content p {
-  margin: 0.35rem 0;
+.location-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.location-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 23, 68, 0.15);
+  border: 1px solid rgba(255, 23, 68, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff1744;
+  transition: all 0.3s ease;
+}
+
+.location-item:hover .location-icon {
+  background: rgba(255, 23, 68, 0.25);
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 23, 68, 0.3);
+}
+
+.location-icon.instagram-icon {
+  background: linear-gradient(135deg, rgba(131, 58, 180, 0.2), rgba(253, 29, 29, 0.2), rgba(252, 176, 69, 0.2));
+  border: 1px solid rgba(253, 29, 29, 0.4);
+}
+
+.location-text {
+  flex: 1;
+}
+
+.location-text h4 {
+  margin: 0 0 0.3rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.location-text p {
+  margin: 0.2rem 0;
   font-size: 0.95rem;
-  color: #dddddd;
+  color: #cccccc;
+  line-height: 1.5;
 }
 
-.magic-bento-card__content strong {
-  color: #f5f5f5;
+.location-text p.closed {
+  color: #ff1744;
+  font-weight: 500;
 }
 
-.magic-bento-card__content a {
+.location-text a {
   color: #ff1744;
   text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
 }
 
-.magic-bento-card__content a:hover {
+.location-text a:hover {
+  color: #ff5274;
   text-decoration: underline;
 }
 
