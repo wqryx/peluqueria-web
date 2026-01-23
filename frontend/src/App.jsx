@@ -319,17 +319,31 @@ function App() {
             </header>
 
             <div className="location-grid">
-              <div className="location-info">
-                <p><strong>Dirección:</strong> ENEKO BARBER, C/ de Luis de Medina, 2, 28805 Alcalá de Henares, Madrid</p>
-                <p><strong>Teléfono:</strong> <a href="tel:608968152">608 96 81 52</a></p>
-                <p>
-                  <strong>Horarios:</strong> De lunes a viernes de 10:00 a 14:00 y de 16:30 a 20:30,
-                  sábados de 10:00 a 14:00 y domingos cerrado.
-                </p>
-                <p>
-                  <strong>Redes sociales:</strong> Instagram <a href="https://www.instagram.com/enekobarber" target="_blank" rel="noreferrer">@enekobarber</a>
-                </p>
-              </div>
+              <MagicBento 
+                textAutoHide={true}
+                enableStars
+                enableSpotlight
+                enableBorderGlow={true}
+                enableTilt={false}
+                enableMagnetism={false}
+                clickEffect
+                spotlightRadius={400}
+                particleCount={12}
+                glowColor="255, 23, 68"
+                disableAnimations={false}
+              >
+                <div className="magic-bento-card__content">
+                  <p><strong>Dirección:</strong> ENEKO BARBER, C/ de Luis de Medina, 2, 28805 Alcalá de Henares, Madrid</p>
+                  <p><strong>Teléfono:</strong> <a href="tel:608968152">608 96 81 52</a></p>
+                  <p>
+                    <strong>Horarios:</strong> De lunes a viernes de 10:00 a 14:00 y de 16:30 a 20:30,
+                    sábados de 10:00 a 14:00 y domingos cerrado.
+                  </p>
+                  <p>
+                    <strong>Redes sociales:</strong> Instagram <a href="https://www.instagram.com/enekobarber" target="_blank" rel="noreferrer">@enekobarber</a>
+                  </p>
+                </div>
+              </MagicBento>
 
               <div className="location-map">
                 <iframe
