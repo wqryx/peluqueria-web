@@ -26,17 +26,20 @@ function App() {
   return (
     <>
       <nav className="navbar">
-        <div className="navbar-logo">Eneko Barber</div>
+        <ul className="navbar-links navbar-links-left">
+          <li><a href="#logo">Inicio</a></li>
+          <li><a href="#services">Servicios</a></li>
+          <li><a href="#trabajos">Equipo</a></li>
+        </ul>
 
         <div className="navbar-logo-3d">
           <EnekoLogo3D url={enekoModelNavbarUrl} />
         </div>
 
-        <ul className="navbar-links">
-          <li><a href="#hero">Inicio</a></li>
-          <li><a href="#services">Servicios</a></li>
+        <ul className="navbar-links navbar-links-right">
           <li><a href="#gallery">Trabajos</a></li>
-          <li><a href="#contact">Contacto</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
         </ul>
       </nav>
 
