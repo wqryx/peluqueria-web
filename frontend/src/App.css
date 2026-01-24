@@ -28,20 +28,22 @@
   border-bottom: 2px solid #ff1744;
 }
 
-.navbar-logo {
-  font-weight: 700;
-  font-size: 1.2rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #ff1744;
-}
-
 .navbar-links {
   list-style: none;
   display: flex;
-  gap: 1.25rem;
+  gap: 1.5rem;
   margin: 0;
   padding: 0;
+}
+
+.navbar-links-left {
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.navbar-links-right {
+  justify-content: flex-start;
+  flex: 1;
 }
 
 .navbar-links li {
@@ -70,6 +72,7 @@
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  transition: color 0.2s ease;
 }
 
 .navbar-links a:hover {
