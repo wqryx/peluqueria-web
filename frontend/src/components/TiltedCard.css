@@ -76,34 +76,3 @@
   letter-spacing: -0.5px;
   margin: 2em;
 }
-
-.gyro-permission-btn {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 10;
-  background: linear-gradient(135deg, #ff1744, #d50000);
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 25px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 4px 15px rgba(255, 23, 68, 0.4);
-  animation: pulse-btn 2s infinite;
-}
-
-.gyro-permission-btn:active {
-  transform: translate(-50%, -50%) scale(0.95);
-}
-
-@keyframes pulse-btn {
-  0%, 100% {
-    box-shadow: 0 4px 15px rgba(255, 23, 68, 0.4);
-  }
-  50% {
-    box-shadow: 0 4px 25px rgba(255, 23, 68, 0.7);
-  }
-}
