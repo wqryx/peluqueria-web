@@ -8,10 +8,6 @@ const springValues = {
   mass: 2
 };
 
-// Variable global para compartir el estado del giroscopio entre todas las tarjetas
-let globalGyroEnabled = false;
-let globalGyroListeners = [];
-
 export default function TiltedCard({
   imageSrc,
   altText = 'Tilted card image',
@@ -29,8 +25,7 @@ export default function TiltedCard({
 }) {
   const ref = useRef(null);
   const [isMobile, setIsMobile] = useState(false);
-  const [gyroEnabled, setGyroEnabled] = useState(globalGyroEnabled);
-  const [needsPermission, setNeedsPermission] = useState(false);
+  const [gyroEnabled, setGyroEnabled] = useState(false);
 
   const x = useMotionValue();
   const y = useMotionValue();
@@ -46,7 +41,7 @@ export default function TiltedCard({
 
   const [lastY, setLastY] = useState(0);
 
-  // Detectar si es móvil
+  // Detectar si es móvil y configurar giroscopio
   useEffect(() => {
     const checkMobile = () => {
       const mobile = window.matchMedia('(max-width: 768px)').matches || 
@@ -54,27 +49,27 @@ export default function TiltedCard({
                      navigator.maxTouchPoints > 0;
       setIsMobile(mobile);
       
-      // Verificar si necesita permiso (iOS 13+)
-      if (mobile && typeof DeviceOrientationEvent !== 'undefined' && 
-          typeof DeviceOrientationEvent.requestPermission === 'function') {
-        setNeedsPermission(true);
-      } else if (mobile) {
-        // Android - habilitar directamente
+      // Android - habilitar directamente
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      
+      if (mobile && !isIOS) {
         setGyroEnabled(true);
-        globalGyroEnabled = true;
       }
     };
     
     checkMobile();
     window.addEventListener('resize', checkMobile);
     
-    // Suscribirse a cambios globales del giroscopio
-    const updateGyro = (enabled) => setGyroEnabled(enabled);
-    globalGyroListeners.push(updateGyro);
+    // Escuchar evento de permiso concedido desde el modal
+    const handlePermissionGranted = () => {
+      setGyroEnabled(true);
+    };
+    window.addEventListener('gyroPermissionGranted', handlePermissionGranted);
     
     return () => {
       window.removeEventListener('resize', checkMobile);
-      globalGyroListeners = globalGyroListeners.filter(l => l !== updateGyro);
+      window.removeEventListener('gyroPermissionGranted', handlePermissionGranted);
     };
   }, []);
 
@@ -118,25 +113,6 @@ export default function TiltedCard({
       window.removeEventListener('deviceorientation', handleOrientation, true);
     };
   }, [isMobile, gyroEnabled, rotateAmplitude, rotateX, rotateY]);
-
-  // Función para solicitar permiso en iOS
-  const requestGyroPermission = async () => {
-    if (typeof DeviceOrientationEvent !== 'undefined' && 
-        typeof DeviceOrientationEvent.requestPermission === 'function') {
-      try {
-        const permission = await DeviceOrientationEvent.requestPermission();
-        if (permission === 'granted') {
-          setGyroEnabled(true);
-          globalGyroEnabled = true;
-          setNeedsPermission(false);
-          // Notificar a todas las tarjetas
-          globalGyroListeners.forEach(listener => listener(true));
-        }
-      } catch (error) {
-        console.log('Error requesting permission:', error);
-      }
-    }
-  };
 
   function handleMouse(e) {
     if (!ref.current || isMobile) return;
@@ -186,16 +162,6 @@ export default function TiltedCard({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      {/* Botón para activar giroscopio en iOS */}
-      {isMobile && needsPermission && !gyroEnabled && (
-        <button 
-          className="gyro-permission-btn"
-          onClick={requestGyroPermission}
-        >
-          Toca para activar efecto 3D
-        </button>
-      )}
-
       {showMobileWarning && !isMobile && (
         <div className="tilted-card-mobile-alert">
           Este efecto está optimizado para escritorio. Prueba en una pantalla grande.
