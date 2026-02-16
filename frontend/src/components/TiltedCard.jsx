@@ -27,10 +27,10 @@ export default function TiltedCard({
   const [isMobile, setIsMobile] = useState(false);
   const [gyroEnabled, setGyroEnabled] = useState(false);
 
-  const x = useMotionValue();
-  const y = useMotionValue();
-  const rotateX = useSpring(useMotionValue(0), springValues);
-  const rotateY = useSpring(useMotionValue(0), springValues);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rotateX = useSpring(0, springValues);
+  const rotateY = useSpring(0, springValues);
   const scale = useSpring(1, springValues);
   const opacity = useSpring(0);
   const rotateFigcaption = useSpring(0, {
@@ -41,36 +41,39 @@ export default function TiltedCard({
 
   const [lastY, setLastY] = useState(0);
 
-  // Detectar si es móvil y configurar giroscopio
+  // Detectar si es móvil
   useEffect(() => {
-    const checkMobile = () => {
-      const mobile = window.matchMedia('(max-width: 768px)').matches || 
-                     'ontouchstart' in window ||
-                     navigator.maxTouchPoints > 0;
-      setIsMobile(mobile);
+    try {
+      const checkMobile = () => {
+        const mobile = window.matchMedia('(max-width: 768px)').matches || 
+                       'ontouchstart' in window ||
+                       navigator.maxTouchPoints > 0;
+        setIsMobile(mobile);
+        
+        // Android - habilitar giroscopio directamente
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        
+        if (mobile && !isIOS) {
+          setGyroEnabled(true);
+        }
+      };
       
-      // Android - habilitar directamente
-      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-                    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      checkMobile();
+      window.addEventListener('resize', checkMobile);
       
-      if (mobile && !isIOS) {
+      // Escuchar evento de permiso concedido desde el modal
+      const handlePermissionGranted = () => {
         setGyroEnabled(true);
-      }
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    
-    // Escuchar evento de permiso concedido desde el modal
-    const handlePermissionGranted = () => {
-      setGyroEnabled(true);
-    };
-    window.addEventListener('gyroPermissionGranted', handlePermissionGranted);
-    
-    return () => {
-      window.removeEventListener('resize', checkMobile);
-      window.removeEventListener('gyroPermissionGranted', handlePermissionGranted);
-    };
+      };
+      window.addEventListener('gyroPermissionGranted', handlePermissionGranted);
+      
+      return () => {
+        window.removeEventListener('resize', checkMobile);
+        window.removeEventListener('gyroPermissionGranted', handlePermissionGranted);
+      };
+    } catch (e) {
+      console.log('Mobile detection error:', e);
+    }
   }, []);
 
   // Manejar eventos del giroscopio
@@ -81,30 +84,27 @@ export default function TiltedCard({
     let initialGamma = null;
 
     const handleOrientation = (event) => {
-      let { beta, gamma } = event;
-      
-      if (beta === null || gamma === null) return;
+      try {
+        const { beta, gamma } = event;
+        
+        if (beta === null || gamma === null) return;
 
-      // Establecer posición inicial en el primer evento
-      if (initialBeta === null) {
-        initialBeta = beta;
-        initialGamma = gamma;
+        if (initialBeta === null) {
+          initialBeta = beta;
+          initialGamma = gamma;
+        }
+
+        let relativeBeta = Math.max(-25, Math.min(25, beta - initialBeta));
+        let relativeGamma = Math.max(-25, Math.min(25, gamma - initialGamma));
+
+        const rotationX = (relativeBeta / 25) * rotateAmplitude;
+        const rotationY = (relativeGamma / 25) * rotateAmplitude;
+
+        rotateX.set(-rotationX);
+        rotateY.set(rotationY);
+      } catch (e) {
+        // Silently fail
       }
-
-      // Calcular el desplazamiento relativo a la posición inicial
-      let relativeBeta = beta - initialBeta;
-      let relativeGamma = gamma - initialGamma;
-
-      // Limitar el rango de movimiento
-      relativeBeta = Math.max(-25, Math.min(25, relativeBeta));
-      relativeGamma = Math.max(-25, Math.min(25, relativeGamma));
-
-      // Aplicar rotación
-      const rotationX = (relativeBeta / 25) * rotateAmplitude;
-      const rotationY = (relativeGamma / 25) * rotateAmplitude;
-
-      rotateX.set(-rotationX);
-      rotateY.set(rotationY);
     };
 
     window.addEventListener('deviceorientation', handleOrientation, true);
@@ -117,22 +117,26 @@ export default function TiltedCard({
   function handleMouse(e) {
     if (!ref.current || isMobile) return;
 
-    const rect = ref.current.getBoundingClientRect();
-    const offsetX = e.clientX - rect.left - rect.width / 2;
-    const offsetY = e.clientY - rect.top - rect.height / 2;
+    try {
+      const rect = ref.current.getBoundingClientRect();
+      const offsetX = e.clientX - rect.left - rect.width / 2;
+      const offsetY = e.clientY - rect.top - rect.height / 2;
 
-    const rotationX = (offsetY / (rect.height / 2)) * -rotateAmplitude;
-    const rotationY = (offsetX / (rect.width / 2)) * rotateAmplitude;
+      const rotationX = (offsetY / (rect.height / 2)) * -rotateAmplitude;
+      const rotationY = (offsetX / (rect.width / 2)) * rotateAmplitude;
 
-    rotateX.set(rotationX);
-    rotateY.set(rotationY);
+      rotateX.set(rotationX);
+      rotateY.set(rotationY);
 
-    x.set(e.clientX - rect.left);
-    y.set(e.clientY - rect.top);
+      x.set(e.clientX - rect.left);
+      y.set(e.clientY - rect.top);
 
-    const velocityY = offsetY - lastY;
-    rotateFigcaption.set(-velocityY * 0.6);
-    setLastY(offsetY);
+      const velocityY = offsetY - lastY;
+      rotateFigcaption.set(-velocityY * 0.6);
+      setLastY(offsetY);
+    } catch (e) {
+      // Silently fail
+    }
   }
 
   function handleMouseEnter() {
