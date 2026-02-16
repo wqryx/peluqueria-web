@@ -592,7 +592,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 1.5rem 0;
+    padding: 1rem 0 1.5rem;
     gap: 0;
     transform: translateY(-150%);
     opacity: 0;
@@ -612,18 +612,22 @@
     position: static;
     flex-direction: column;
     align-items: center;
-    gap: 1.25rem;
-    padding: 1rem 0;
+    gap: 1rem;
+    padding: 0.75rem 0;
+  }
+
+  .navbar-links a {
+    font-size: 1rem;
   }
 
   .navbar-links-left {
     border-bottom: 1px solid rgba(255, 23, 68, 0.3);
-    padding-bottom: 1.5rem;
-    margin-bottom: 0.5rem;
+    padding-bottom: 1rem;
+    margin-bottom: 0.25rem;
   }
 
   .navbar-links-right {
-    padding-top: 0.5rem;
+    padding-top: 0.25rem;
   }
 
   .navbar-logo-3d {
