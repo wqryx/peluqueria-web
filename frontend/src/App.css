@@ -37,11 +37,11 @@
 }
 
 .navbar-links-left {
-  right: calc(50% + 70px);
+  right: calc(50% + 40px);
 }
 
 .navbar-links-right {
-  left: calc(50% + 70px);
+  left: calc(50% + 100px);
 }
 
 .navbar-links li {
