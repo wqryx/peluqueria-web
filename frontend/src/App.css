@@ -182,10 +182,6 @@
   width: 100%;
 }
 
-.navbar-links a:hover {
-  color: #ff5274;
-}
-
 .app-root {
   margin-top: 90px; /* deja hueco para la navbar fija */
 }
