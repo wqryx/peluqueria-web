@@ -34,27 +34,32 @@ function App() {
 
   // Detectar iOS y mostrar modal de permiso al cargar
   useEffect(() => {
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-    
-    const needsPermission = typeof DeviceOrientationEvent !== 'undefined' && 
-                           typeof DeviceOrientationEvent.requestPermission === 'function'
-    
-    if (isIOS && needsPermission && !gyroGranted) {
-      // Mostrar modal después de un pequeño delay para que cargue la página
-      setTimeout(() => setShowGyroModal(true), 500)
+    try {
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+      
+      const needsPermission = typeof DeviceOrientationEvent !== 'undefined' && 
+                             typeof DeviceOrientationEvent.requestPermission === 'function'
+      
+      if (isIOS && needsPermission && !gyroGranted) {
+        setTimeout(() => setShowGyroModal(true), 1000)
+      }
+    } catch (e) {
+      console.log('Gyro detection error:', e)
     }
   }, [gyroGranted])
 
   const handleGyroPermission = async () => {
     try {
-      const permission = await DeviceOrientationEvent.requestPermission()
-      if (permission === 'granted') {
-        setGyroGranted(true)
-        window.dispatchEvent(new CustomEvent('gyroPermissionGranted'))
+      if (typeof DeviceOrientationEvent !== 'undefined' && 
+          typeof DeviceOrientationEvent.requestPermission === 'function') {
+        const permission = await DeviceOrientationEvent.requestPermission()
+        if (permission === 'granted') {
+          setGyroGranted(true)
+          window.dispatchEvent(new CustomEvent('gyroPermissionGranted'))
+        }
       }
     } catch (error) {
-      console.log('Error:', error)
+      console.log('Permission error:', error)
     }
     setShowGyroModal(false)
   }
