@@ -36,21 +36,23 @@ function App() {
           <span className={`hamburger ${menuOpen ? 'open' : ''}`}></span>
         </button>
 
-        <ul className={`navbar-links navbar-links-left ${menuOpen ? 'show' : ''}`}>
-          <li><a href="#logo" onClick={closeMenu}>Inicio</a></li>
-          <li><a href="#services" onClick={closeMenu}>Servicios</a></li>
-          <li><a href="#trabajos" onClick={closeMenu}>Equipo</a></li>
-        </ul>
+        <div className={`navbar-menu ${menuOpen ? 'show' : ''}`}>
+          <ul className="navbar-links navbar-links-left">
+            <li><a href="#logo" onClick={closeMenu}>Inicio</a></li>
+            <li><a href="#services" onClick={closeMenu}>Servicios</a></li>
+            <li><a href="#trabajos" onClick={closeMenu}>Equipo</a></li>
+          </ul>
+
+          <ul className="navbar-links navbar-links-right">
+            <li><a href="#gallery" onClick={closeMenu}>Trabajos</a></li>
+            <li><a href="#reviews" onClick={closeMenu}>Reviews</a></li>
+            <li><a href="#ubicacion" onClick={closeMenu}>Ubicación</a></li>
+          </ul>
+        </div>
 
         <div className="navbar-logo-3d">
           <EnekoLogo3D url={enekoModelNavbarUrl} />
         </div>
-
-        <ul className={`navbar-links navbar-links-right ${menuOpen ? 'show' : ''}`}>
-          <li><a href="#gallery" onClick={closeMenu}>Trabajos</a></li>
-          <li><a href="#reviews" onClick={closeMenu}>Reviews</a></li>
-          <li><a href="#ubicacion" onClick={closeMenu}>Ubicación</a></li>
-        </ul>
 
         {menuOpen && <div className="menu-overlay" onClick={closeMenu}></div>}
       </nav>
