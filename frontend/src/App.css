@@ -726,7 +726,23 @@
 .social-icons {
   display: flex;
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  justify-content: center;
+}
+
+.footer-hours-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-hours-section li {
+  color: #888;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-hours-section li.closed {
+  color: #ff1744;
 }
 
 .social-icon {
