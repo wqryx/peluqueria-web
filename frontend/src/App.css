@@ -37,11 +37,11 @@
 }
 
 .navbar-links-left {
-  right: calc(50% + 130px);
+  right: calc(50% + 100px);
 }
 
 .navbar-links-right {
-  left: calc(50% + 130px);
+  left: calc(50% + 100px);
 }
 
 .navbar-links li {
@@ -50,7 +50,7 @@
 
 .navbar-logo-3d {
   position: absolute;
-  left: 50%;
+  left: calc(50% - 30px);
   top: 50%;
   transform: translate(-50%, -50%);
   width: 200px;
