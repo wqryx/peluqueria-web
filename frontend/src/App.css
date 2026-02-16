@@ -12,10 +12,8 @@
 
 .navbar {
   width: 100%;
+  height: 110px;
   padding: 1rem 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(6px);
   color: #fff;
@@ -33,18 +31,17 @@
   gap: 1.5rem;
   margin: 0;
   padding: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .navbar-links-left {
-  position: absolute;
-  left: 50%;
-  transform: translateX(calc(-50% - 160px));
+  right: calc(50% + 130px);
 }
 
 .navbar-links-right {
-  position: absolute;
-  left: 50%;
-  transform: translateX(calc(-50% + 160px));
+  left: calc(50% + 130px);
 }
 
 .navbar-links li {
