@@ -24,24 +24,35 @@ const galleryItems = Array.from({ length: 8 }, (_, index) => ({
 }))
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const toggleMenu = () => setMenuOpen(!menuOpen)
+  const closeMenu = () => setMenuOpen(false)
+
   return (
     <>
       <nav className="navbar">
-        <ul className="navbar-links navbar-links-left">
-          <li><a href="#logo">Inicio</a></li>
-          <li><a href="#services">Servicios</a></li>
-          <li><a href="#trabajos">Equipo</a></li>
+        <button className="menu-toggle" onClick={toggleMenu} aria-label="Toggle menu">
+          <span className={`hamburger ${menuOpen ? 'open' : ''}`}></span>
+        </button>
+
+        <ul className={`navbar-links navbar-links-left ${menuOpen ? 'show' : ''}`}>
+          <li><a href="#logo" onClick={closeMenu}>Inicio</a></li>
+          <li><a href="#services" onClick={closeMenu}>Servicios</a></li>
+          <li><a href="#trabajos" onClick={closeMenu}>Equipo</a></li>
         </ul>
 
         <div className="navbar-logo-3d">
           <EnekoLogo3D url={enekoModelNavbarUrl} />
         </div>
 
-        <ul className="navbar-links navbar-links-right">
-          <li><a href="#gallery">Trabajos</a></li>
-          <li><a href="#reviews">Reviews</a></li>
-          <li><a href="#ubicacion">Ubicación</a></li>
+        <ul className={`navbar-links navbar-links-right ${menuOpen ? 'show' : ''}`}>
+          <li><a href="#gallery" onClick={closeMenu}>Trabajos</a></li>
+          <li><a href="#reviews" onClick={closeMenu}>Reviews</a></li>
+          <li><a href="#ubicacion" onClick={closeMenu}>Ubicación</a></li>
         </ul>
+
+        {menuOpen && <div className="menu-overlay" onClick={closeMenu}></div>}
       </nav>
 
       <div className="app-root">
