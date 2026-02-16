@@ -593,11 +593,10 @@
     align-items: center;
     padding: 2rem 0;
     gap: 1.5rem;
-    transform: translateY(-100%);
+    transform: translateY(-150%);
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease;
-    border-bottom: 2px solid #ff1744;
   }
 
   .navbar-links.show {
@@ -609,12 +608,16 @@
   .navbar-links-left {
     position: fixed;
     right: auto;
+    border-bottom: 1px solid rgba(255, 23, 68, 0.3);
+    padding-bottom: 1.5rem;
   }
 
   .navbar-links-right {
     position: fixed;
     left: auto;
-    top: calc(70px + 150px);
+    top: calc(70px + 180px);
+    border-bottom: 2px solid #ff1744;
+    padding-bottom: 2rem;
   }
 
   .navbar-logo-3d {
