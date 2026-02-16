@@ -648,13 +648,15 @@
 
 .footer-links h4,
 .footer-contact h4,
-.footer-social h4 {
+.footer-social h4,
+.footer-hours-section h4 {
   color: #fff;
   font-size: 1rem;
   margin: 0 0 1.25rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   position: relative;
+  padding-bottom: 12px;
 }
 
 .footer-links h4::after,
