@@ -104,7 +104,7 @@ function App() {
         </div>
 
         <div className={`navbar-logo-3d ${menuOpen ? 'hidden-mobile' : ''}`}>
-          <EnekoLogo3D url={enekoModelNavbarUrl} />
+          <EnekoLogo3D url={enekoModelNavbarUrl} isNavbar={true} />
         </div>
 
         {menuOpen && <div className="menu-overlay" onClick={closeMenu}></div>}
