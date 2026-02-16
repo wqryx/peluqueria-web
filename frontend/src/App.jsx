@@ -498,16 +498,7 @@ function App() {
 
         <AnimatedSection animation="fade-up">
           <footer id="contact" className="app-footer">
-            <div className="footer-content">
-              <div className="footer-brand">
-                <h3 className="footer-logo">ENEKO</h3>
-                <p className="footer-tagline">Barber Shop</p>
-                <p className="footer-description">
-                  Tu barbería de confianza en Alcalá de Henares. 
-                  Estilo, calidad y profesionalidad desde 2018.
-                </p>
-              </div>
-
+            <div className="footer-content footer-content-centered">
               <div className="footer-links">
                 <h4>Navegación</h4>
                 <ul>
@@ -538,6 +529,15 @@ function App() {
                 </ul>
               </div>
 
+              <div className="footer-hours-section">
+                <h4>Horarios</h4>
+                <ul>
+                  <li>Lunes a Viernes: 10:00 - 14:00 / 16:30 - 20:30</li>
+                  <li>Sábados: 10:00 - 14:00</li>
+                  <li className="closed">Domingos: Cerrado</li>
+                </ul>
+              </div>
+
               <div className="footer-social">
                 <h4>Síguenos</h4>
                 <div className="social-icons">
@@ -554,10 +554,6 @@ function App() {
                     </svg>
                   </a>
                 </div>
-                <div className="footer-hours">
-                  <p>L-V: 10:00 - 14:00 / 16:30 - 20:30</p>
-                  <p>Sáb: 10:00 - 14:00</p>
-                </div>
               </div>
             </div>
 
@@ -565,7 +561,6 @@ function App() {
               <div className="footer-divider"></div>
               <div className="footer-bottom-content">
                 <p>&copy; 2024 Eneko Barber. Todos los derechos reservados.</p>
-                <p className="footer-credit">Hecho con pasión en Alcalá de Henares</p>
               </div>
             </div>
           </footer>
