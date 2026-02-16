@@ -50,7 +50,7 @@ function App() {
           </ul>
         </div>
 
-        <div className="navbar-logo-3d">
+        <div className={`navbar-logo-3d ${menuOpen ? 'hidden-mobile' : ''}`}>
           <EnekoLogo3D url={enekoModelNavbarUrl} />
         </div>
 
