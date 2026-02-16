@@ -25,12 +25,64 @@ const galleryItems = Array.from({ length: 8 }, (_, index) => ({
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [showGyroModal, setShowGyroModal] = useState(false)
+  const [gyroGranted, setGyroGranted] = useState(false)
 
   const toggleMenu = () => setMenuOpen(!menuOpen)
   const closeMenu = () => setMenuOpen(false)
 
+  // Detectar iOS y mostrar modal de permiso al cargar
+  useEffect(() => {
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+    
+    const needsPermission = typeof DeviceOrientationEvent !== 'undefined' && 
+                           typeof DeviceOrientationEvent.requestPermission === 'function'
+    
+    if (isIOS && needsPermission && !gyroGranted) {
+      // Mostrar modal después de un pequeño delay para que cargue la página
+      setTimeout(() => setShowGyroModal(true), 500)
+    }
+  }, [gyroGranted])
+
+  const handleGyroPermission = async () => {
+    try {
+      const permission = await DeviceOrientationEvent.requestPermission()
+      if (permission === 'granted') {
+        setGyroGranted(true)
+        window.dispatchEvent(new CustomEvent('gyroPermissionGranted'))
+      }
+    } catch (error) {
+      console.log('Error:', error)
+    }
+    setShowGyroModal(false)
+  }
+
+  const closeGyroModal = () => {
+    setShowGyroModal(false)
+  }
+
   return (
     <>
+      {/* Modal de permiso para iOS */}
+      {showGyroModal && (
+        <div className="gyro-modal-overlay">
+          <div className="gyro-modal">
+            <div className="gyro-modal-icon">📱</div>
+            <h3>Experiencia 3D</h3>
+            <p>Activa el sensor de movimiento para ver las fotos en 3D al mover tu iPhone</p>
+            <div className="gyro-modal-buttons">
+              <button className="gyro-modal-btn-primary" onClick={handleGyroPermission}>
+                Activar
+              </button>
+              <button className="gyro-modal-btn-secondary" onClick={closeGyroModal}>
+                Ahora no
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <nav className="navbar">
         <button className="menu-toggle" onClick={toggleMenu} aria-label="Toggle menu">
           <span className={`hamburger ${menuOpen ? 'open' : ''}`}></span>
