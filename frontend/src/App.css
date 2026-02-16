@@ -604,8 +604,7 @@
 
 /* ==================== FOOTER ==================== */
 .app-footer {
-  background: linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
-  border-top: 1px solid rgba(255, 23, 68, 0.2);
+  background: #0a0a0a;
   padding: 4rem 2rem 2rem;
   margin-top: 4rem;
 }
