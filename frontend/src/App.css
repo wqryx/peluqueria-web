@@ -510,14 +510,6 @@
   box-shadow: 0 10px 22px rgba(213, 0, 0, 0.6);
 }
 
-.app-footer {
-  border-top: 1px solid #333;
-  padding-top: 1rem;
-  font-size: 0.85rem;
-  color: #aaaaaa;
-  text-align: center;
-}
-
 .location-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
