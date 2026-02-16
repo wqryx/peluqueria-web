@@ -391,25 +391,28 @@ function App() {
 
         <section id="ubicacion" className="section section-location">
           <div className="section-inner">
-            <header className="services-header">
-              <p className="services-eyebrow">Encuéntranos</p>
-              <h1 className="services-title">
-                <ShinyText
-                  text="Ubicación y Horarios"
-                  speed={2}
-                  delay={0}
-                  color="#b5b5b5"
-                  shineColor="#ffffff"
-                  spread={120}
-                  direction="left"
-                  yoyo={false}
-                  pauseOnHover={false}
-                  disabled={false}
-                />
-              </h1>
-            </header>
+            <AnimatedSection animation="fade-up">
+              <header className="services-header">
+                <p className="services-eyebrow">Encuéntranos</p>
+                <h1 className="services-title">
+                  <ShinyText
+                    text="Ubicación y Horarios"
+                    speed={2}
+                    delay={0}
+                    color="#b5b5b5"
+                    shineColor="#ffffff"
+                    spread={120}
+                    direction="left"
+                    yoyo={false}
+                    pauseOnHover={false}
+                    disabled={false}
+                  />
+                </h1>
+              </header>
+            </AnimatedSection>
 
-            <div className="location-grid-enhanced">
+            <AnimatedSection animation="fade-up" delay={200}>
+              <div className="location-grid-enhanced">
               <MagicBento 
                 textAutoHide={true}
                 enableStars
