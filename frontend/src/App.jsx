@@ -218,82 +218,90 @@ function App() {
         {/* Sección 3: Trabajos (hero + galería existente) */}
         <section id="trabajos" className="section section-trabajos">
           <div className="section-inner">
-            <header className="services-header">
-              <p className="services-eyebrow">Nuestro equipo</p>
-              <h1 className="services-title">
-                <ShinyText
-                  text="Equipo"
-                  speed={2}
-                  delay={0}
-                  color="#b5b5b5"
-                  shineColor="#ffffff"
-                  spread={120}
-                  direction="left"
-                  yoyo={false}
-                  pauseOnHover={false}
-                  disabled={false}
-                />
-              </h1>
-              <p className="services-subtitle">
-                Conoce a nuestro equipo de barberos profesionales con años de experiencia.
-              </p>
-            </header>
+            <AnimatedSection animation="fade-up">
+              <header className="services-header">
+                <p className="services-eyebrow">Nuestro equipo</p>
+                <h1 className="services-title">
+                  <ShinyText
+                    text="Equipo"
+                    speed={2}
+                    delay={0}
+                    color="#b5b5b5"
+                    shineColor="#ffffff"
+                    spread={120}
+                    direction="left"
+                    yoyo={false}
+                    pauseOnHover={false}
+                    disabled={false}
+                  />
+                </h1>
+                <p className="services-subtitle">
+                  Conoce a nuestro equipo de barberos profesionales con años de experiencia.
+                </p>
+              </header>
+            </AnimatedSection>
 
             <main className="app-main">
               <section id="hero" className="hero hero-cards">
-                <TiltedCard
-                  imageSrc={fernando}
-                  altText="Cliente en peluquería"
-                  captionText="Reserva tu cita hoy"
-                  containerHeight="320px"
-                  containerWidth="320px"
-                  imageHeight="320px"
-                  imageWidth="320px"
-                  rotateAmplitude={30}
-                  scaleOnHover={1.15}
-                  showMobileWarning={false}
-                  showTooltip={true}
-                  displayOverlayContent={true}
-                  overlayContent={
-                    <p className="tilted-card-demo-text">@luisfer12311</p>
-                  }
-                />
+                <AnimatedSection animation="fade-up" delay={100}>
+                  <TiltedCard
+                    imageSrc={fernando}
+                    altText="Cliente en peluquería"
+                    captionText="Reserva tu cita hoy"
+                    containerHeight="320px"
+                    containerWidth="320px"
+                    imageHeight="320px"
+                    imageWidth="320px"
+                    rotateAmplitude={30}
+                    scaleOnHover={1.15}
+                    showMobileWarning={false}
+                    showTooltip={true}
+                    displayOverlayContent={true}
+                    overlayContent={
+                      <p className="tilted-card-demo-text">@luisfer12311</p>
+                    }
+                  />
+                </AnimatedSection>
 
-                <TiltedCard
-                  imageSrc={peluqueriaHero}
-                  altText="Cliente en peluquería"
-                  captionText="Reserva tu cita hoy"
-                  containerHeight="320px"
-                  containerWidth="320px"
-                  imageHeight="320px"
-                  imageWidth="320px"
-                  rotateAmplitude={30}
-                  scaleOnHover={1.15}
-                  showMobileWarning={false}
-                  showTooltip={true}
-                  displayOverlayContent={true}
-                  overlayContent={
-                    <p className="tilted-card-demo-text">@Enekobarber</p>
-                  }
-                />
+                <AnimatedSection animation="fade-up" delay={200}>
+                  <TiltedCard
+                    imageSrc={peluqueriaHero}
+                    altText="Cliente en peluquería"
+                    captionText="Reserva tu cita hoy"
+                    containerHeight="320px"
+                    containerWidth="320px"
+                    imageHeight="320px"
+                    imageWidth="320px"
+                    rotateAmplitude={30}
+                    scaleOnHover={1.15}
+                    showMobileWarning={false}
+                    showTooltip={true}
+                    displayOverlayContent={true}
+                    overlayContent={
+                      <p className="tilted-card-demo-text">@Enekobarber</p>
+                    }
+                  />
+                </AnimatedSection>
 
-                <TiltedCard
-                  imageSrc={sebas}
-                  altText="Cliente en peluquería"
-                  captionText="Reserva tu cita hoy"
-                  containerHeight="320px"
-                  containerWidth="320px"
-                  imageHeight="320px"
-                  imageWidth="320px"
-                  rotateAmplitude={30}
-                  scaleOnHover={1.15}
-                  showMobileWarning={false}
-                  showTooltip={true}
-                  displayOverlayContent={true}
-                  overlayContent={
-                    <p className="tilted-card-demo-text">@B.r_zeba_</p>
-                  }
-                />
+                <AnimatedSection animation="fade-up" delay={300}>
+                  <TiltedCard
+                    imageSrc={sebas}
+                    altText="Cliente en peluquería"
+                    captionText="Reserva tu cita hoy"
+                    containerHeight="320px"
+                    containerWidth="320px"
+                    imageHeight="320px"
+                    imageWidth="320px"
+                    rotateAmplitude={30}
+                    scaleOnHover={1.15}
+                    showMobileWarning={false}
+                    showTooltip={true}
+                    displayOverlayContent={true}
+                    overlayContent={
+                      <p className="tilted-card-demo-text">@B.r_zeba_</p>
+                    }
+                  />
+                </AnimatedSection>
               </section>
 
               <section id="gallery" className="gallery">
