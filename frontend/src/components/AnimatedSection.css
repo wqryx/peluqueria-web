@@ -1,6 +1,7 @@
 .animated-section {
   opacity: 0;
   transition: opacity 0.8s ease, transform 0.8s ease;
+  width: 100%;
 }
 
 .animated-section.visible {
