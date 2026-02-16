@@ -1,0 +1,80 @@
+.animated-section {
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.animated-section.visible {
+  opacity: 1;
+}
+
+/* Fade Up */
+.animated-section.fade-up {
+  transform: translateY(60px);
+}
+
+.animated-section.fade-up.visible {
+  transform: translateY(0);
+}
+
+/* Fade Down */
+.animated-section.fade-down {
+  transform: translateY(-60px);
+}
+
+.animated-section.fade-down.visible {
+  transform: translateY(0);
+}
+
+/* Fade Left */
+.animated-section.fade-left {
+  transform: translateX(-60px);
+}
+
+.animated-section.fade-left.visible {
+  transform: translateX(0);
+}
+
+/* Fade Right */
+.animated-section.fade-right {
+  transform: translateX(60px);
+}
+
+.animated-section.fade-right.visible {
+  transform: translateX(0);
+}
+
+/* Scale Up */
+.animated-section.scale-up {
+  transform: scale(0.8);
+}
+
+.animated-section.scale-up.visible {
+  transform: scale(1);
+}
+
+/* Zoom In */
+.animated-section.zoom-in {
+  transform: scale(0.5);
+}
+
+.animated-section.zoom-in.visible {
+  transform: scale(1);
+}
+
+/* Flip */
+.animated-section.flip {
+  transform: perspective(1000px) rotateX(90deg);
+}
+
+.animated-section.flip.visible {
+  transform: perspective(1000px) rotateX(0deg);
+}
+
+/* Slide Rotate */
+.animated-section.slide-rotate {
+  transform: translateY(60px) rotate(-5deg);
+}
+
+.animated-section.slide-rotate.visible {
+  transform: translateY(0) rotate(0deg);
+}
