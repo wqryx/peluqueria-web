@@ -490,8 +490,8 @@ function App() {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
               />
-            </div>
               </div>
+            </div>
             </AnimatedSection>
           </div>
         </section>
