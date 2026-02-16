@@ -19,7 +19,7 @@
   color: #fff;
   position: fixed;
   top: 0;
-  left: 0;
+  left: -30px;
   z-index: 20;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 14px rgba(255, 23, 68, 0.7);
   border-bottom: 2px solid #ff1744;
