@@ -9,20 +9,28 @@ function EnekoLogoModel({ url }) {
   const { scene } = useGLTF(url);
 
   useLayoutEffect(() => {
-    if (!scene) return;
-    const box = new THREE.Box3().setFromObject(scene);
-    const center = new THREE.Vector3();
-    box.getCenter(center);
-    scene.position.sub(center);
+    try {
+      if (!scene) return;
+      const box = new THREE.Box3().setFromObject(scene);
+      const center = new THREE.Vector3();
+      box.getCenter(center);
+      scene.position.sub(center);
 
-    if (group.current) {
-      group.current.rotation.set(0, 0, 0);
+      if (group.current) {
+        group.current.rotation.set(0, 0, 0);
+      }
+    } catch (e) {
+      console.log('Model layout error:', e);
     }
   }, [scene]);
 
   useFrame((_, delta) => {
-    if (!group.current) return;
-    group.current.rotation.y += delta * 0.3;
+    try {
+      if (!group.current) return;
+      group.current.rotation.y += delta * 0.3;
+    } catch (e) {
+      // Silently fail
+    }
   });
 
   return (
@@ -45,7 +53,7 @@ function LogoFallback({ isNavbar }) {
       justifyContent: 'center',
       fontFamily: 'system-ui, -apple-system, sans-serif',
       fontWeight: 800,
-      fontSize: isNavbar ? '1.5rem' : '3rem',
+      fontSize: isNavbar ? '1.2rem' : '2.5rem',
       color: '#ff1744',
       textShadow: '0 0 20px rgba(255, 23, 68, 0.5)',
       letterSpacing: '0.1em'
@@ -56,8 +64,8 @@ function LogoFallback({ isNavbar }) {
 }
 
 export default function EnekoLogo3D({ url, isNavbar = false }) {
-  const [webGLSupported, setWebGLSupported] = useState(true);
-  const [hasError, setHasError] = useState(false);
+  const [showFallback, setShowFallback] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     // Check WebGL support
@@ -65,21 +73,27 @@ export default function EnekoLogo3D({ url, isNavbar = false }) {
       const canvas = document.createElement('canvas');
       const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
       if (!gl) {
-        setWebGLSupported(false);
+        setShowFallback(true);
+        return;
       }
-    } catch (e) {
-      setWebGLSupported(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (webGLSupported) {
+      
+      // Preload model
       useGLTF.preload(url);
+      
+      // Set timeout for fallback if loading takes too long
+      const timeout = setTimeout(() => {
+        if (!isLoaded) {
+          setShowFallback(true);
+        }
+      }, 5000);
+      
+      return () => clearTimeout(timeout);
+    } catch (e) {
+      setShowFallback(true);
     }
-  }, [url, webGLSupported]);
+  }, [url, isLoaded]);
 
-  // If WebGL is not supported or there's an error, show fallback
-  if (!webGLSupported || hasError) {
+  if (showFallback) {
     return (
       <div style={{ width: '100%', maxWidth: isNavbar ? 200 : 520, aspectRatio: '1 / 1', margin: '0 auto' }}>
         <LogoFallback isNavbar={isNavbar} />
@@ -91,11 +105,21 @@ export default function EnekoLogo3D({ url, isNavbar = false }) {
     <div style={{ width: '100%', maxWidth: isNavbar ? 200 : 520, aspectRatio: '1 / 1', margin: '0 auto' }}>
       <Canvas
         camera={{ position: [0, 0, 1.6], fov: 45 }}
-        gl={{ antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: false }}
-        onCreated={({ gl }) => {
-          gl.setClearColor(0x000000, 0);
+        gl={{ 
+          antialias: true, 
+          powerPreference: 'default',
+          failIfMajorPerformanceCaveat: false,
+          alpha: true
         }}
-        onError={() => setHasError(true)}
+        onCreated={({ gl }) => {
+          try {
+            gl.setClearColor(0x000000, 0);
+            setIsLoaded(true);
+          } catch (e) {
+            setShowFallback(true);
+          }
+        }}
+        onError={() => setShowFallback(true)}
       >
         <ambientLight intensity={0.9} />
         <directionalLight position={[0, 0, 4]} intensity={0.9} />
