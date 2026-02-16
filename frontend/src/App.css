@@ -789,9 +789,7 @@
 }
 
 .footer-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 23, 68, 0.3), transparent);
-  margin-bottom: 1.5rem;
+  display: none;
 }
 
 .footer-bottom-content {
