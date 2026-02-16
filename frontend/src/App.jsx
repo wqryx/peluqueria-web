@@ -305,80 +305,84 @@ function App() {
               </section>
 
               <section id="gallery" className="gallery">
-                <div className="gallery-header">
-                  <h2>
-                    <ShinyText
-                      text="Trabajos domicilio"
-                      speed={2}
-                      delay={0}
-                      color="#b5b5b5"
-                      shineColor="#ffffff"
-                      spread={120}
-                      direction="left"
-                      yoyo={false}
-                      pauseOnHover={false}
-                      disabled={false}
-                    />
-                  </h2>
-                  <p>Una muestra de los estilos que creamos para nuestros clientes.</p>
-                </div>
+                <AnimatedSection animation="fade-up">
+                  <div className="gallery-header">
+                    <h2>
+                      <ShinyText
+                        text="Trabajos domicilio"
+                        speed={2}
+                        delay={0}
+                        color="#b5b5b5"
+                        shineColor="#ffffff"
+                        spread={120}
+                        direction="left"
+                        yoyo={false}
+                        pauseOnHover={false}
+                        disabled={false}
+                      />
+                    </h2>
+                    <p>Una muestra de los estilos que creamos para nuestros clientes.</p>
+                  </div>
+                </AnimatedSection>
 
                 <div className="gallery-grid">
-                  {galleryItems.map((item) => (
-                    <TiltedCard
-                      key={item.id}
-                      imageSrc={
-                        item.id === 0
-                          ? enekohades
-                          : item.id === 1
-                          ? crismj
-                          : item.id === 2
-                          ? noriel
-                          : item.id === 3
-                          ? deivpr
-                          : item.id === 4
-                          ? casper
-                          : item.id === 5
-                          ? polima
-                          : item.id === 6
-                          ? jquiles
-                          : item.id === 7
-                          ? yanblock
-                          : peluqueriaHero
-                      }
-                      altText={`Trabajo de peluquería ${item.caption}`}
-                      captionText={item.caption}
-                      containerHeight="300px"
-                      containerWidth="100%"
-                      imageHeight="300px"
-                      imageWidth="100%"
-                      rotateAmplitude={30}
-                      scaleOnHover={1.05}
-                      showMobileWarning={false}
-                      showTooltip={false}
-                      displayOverlayContent
-                      overlayContent={
-                        <p className="tilted-card-demo-text">
-                          {item.id === 0
-                            ? '@hades66'
+                  {galleryItems.map((item, index) => (
+                    <AnimatedSection key={item.id} animation="scale-up" delay={index * 100}>
+                      <TiltedCard
+                        imageSrc={
+                          item.id === 0
+                            ? enekohades
                             : item.id === 1
-                            ? '@cris_emejota'
+                            ? crismj
                             : item.id === 2
-                            ? '@noriel'
+                            ? noriel
                             : item.id === 3
-                            ? '@deivpr'
+                            ? deivpr
                             : item.id === 4
-                            ? '@caspermagico'
+                            ? casper
                             : item.id === 5
-                            ? '@richboywest'
+                            ? polima
                             : item.id === 6
-                            ? '@jquiles'
+                            ? jquiles
                             : item.id === 7
-                            ? '@yanblockpr'
-                            : item.caption}
-                        </p>
-                      }
-                    />
+                            ? yanblock
+                            : peluqueriaHero
+                        }
+                        altText={`Trabajo de peluquería ${item.caption}`}
+                        captionText={item.caption}
+                        containerHeight="300px"
+                        containerWidth="100%"
+                        imageHeight="300px"
+                        imageWidth="100%"
+                        rotateAmplitude={30}
+                        scaleOnHover={1.05}
+                        showMobileWarning={false}
+                        showTooltip={false}
+                        displayOverlayContent
+                        overlayContent={
+                          <p className="tilted-card-demo-text">
+                            {item.id === 0
+                              ? '@hades66'
+                              : item.id === 1
+                              ? '@cris_emejota'
+                              : item.id === 2
+                              ? '@noriel'
+                              : item.id === 3
+                              ? '@deivpr'
+                              : item.id === 4
+                              ? '@caspermagico'
+                              : item.id === 5
+                              ? '@richboywest'
+                              : item.id === 6
+                              ? '@jquiles'
+                              : item.id === 7
+                              ? '@yanblockpr'
+                              : item.caption}
+                          </p>
+                        }
+                      />
+                    </AnimatedSection>
+                  ))}
                   ))}
                 </div>
               </section>
