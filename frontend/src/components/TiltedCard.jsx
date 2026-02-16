@@ -8,6 +8,10 @@ const springValues = {
   mass: 2
 };
 
+// Variable global para compartir el estado del giroscopio entre todas las tarjetas
+let globalGyroEnabled = false;
+let globalGyroListeners = [];
+
 export default function TiltedCard({
   imageSrc,
   altText = 'Tilted card image',
@@ -25,7 +29,8 @@ export default function TiltedCard({
 }) {
   const ref = useRef(null);
   const [isMobile, setIsMobile] = useState(false);
-  const [gyroPermission, setGyroPermission] = useState(false);
+  const [gyroEnabled, setGyroEnabled] = useState(globalGyroEnabled);
+  const [needsPermission, setNeedsPermission] = useState(false);
 
   const x = useMotionValue();
   const y = useMotionValue();
@@ -48,66 +53,40 @@ export default function TiltedCard({
                      'ontouchstart' in window ||
                      navigator.maxTouchPoints > 0;
       setIsMobile(mobile);
+      
+      // Verificar si necesita permiso (iOS 13+)
+      if (mobile && typeof DeviceOrientationEvent !== 'undefined' && 
+          typeof DeviceOrientationEvent.requestPermission === 'function') {
+        setNeedsPermission(true);
+      } else if (mobile) {
+        // Android - habilitar directamente
+        setGyroEnabled(true);
+        globalGyroEnabled = true;
+      }
     };
     
     checkMobile();
     window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-  // Solicitar permiso y configurar giroscopio en móviles
-  useEffect(() => {
-    if (!isMobile) return;
-
-    let permissionGranted = false;
-
-    const requestPermission = async () => {
-      // Para iOS 13+ necesitamos pedir permiso explícito
-      if (typeof DeviceOrientationEvent !== 'undefined' && 
-          typeof DeviceOrientationEvent.requestPermission === 'function') {
-        try {
-          const permission = await DeviceOrientationEvent.requestPermission();
-          permissionGranted = permission === 'granted';
-          setGyroPermission(permissionGranted);
-        } catch (error) {
-          console.log('Error requesting device orientation permission:', error);
-          permissionGranted = false;
-        }
-      } else {
-        // Android y otros navegadores no necesitan permiso explícito
-        permissionGranted = true;
-        setGyroPermission(true);
-      }
-    };
-
-    // Intentar obtener permiso automáticamente o al primer toque
-    const handleFirstInteraction = () => {
-      requestPermission();
-      document.removeEventListener('touchstart', handleFirstInteraction);
-    };
-
-    // En Android, intentar directamente
-    if (typeof DeviceOrientationEvent !== 'undefined' && 
-        typeof DeviceOrientationEvent.requestPermission !== 'function') {
-      setGyroPermission(true);
-    } else {
-      document.addEventListener('touchstart', handleFirstInteraction, { once: true });
-    }
-
+    
+    // Suscribirse a cambios globales del giroscopio
+    const updateGyro = (enabled) => setGyroEnabled(enabled);
+    globalGyroListeners.push(updateGyro);
+    
     return () => {
-      document.removeEventListener('touchstart', handleFirstInteraction);
+      window.removeEventListener('resize', checkMobile);
+      globalGyroListeners = globalGyroListeners.filter(l => l !== updateGyro);
     };
-  }, [isMobile]);
+  }, []);
 
   // Manejar eventos del giroscopio
   useEffect(() => {
-    if (!isMobile || !gyroPermission) return;
+    if (!isMobile || !gyroEnabled) return;
 
     let initialBeta = null;
     let initialGamma = null;
 
     const handleOrientation = (event) => {
-      const { beta, gamma } = event;
+      let { beta, gamma } = event;
       
       if (beta === null || gamma === null) return;
 
@@ -118,29 +97,46 @@ export default function TiltedCard({
       }
 
       // Calcular el desplazamiento relativo a la posición inicial
-      const relativeBeta = beta - initialBeta;
-      const relativeGamma = gamma - initialGamma;
+      let relativeBeta = beta - initialBeta;
+      let relativeGamma = gamma - initialGamma;
 
-      // Limitar el rango de movimiento y aplicar amplitud
-      const clampedBeta = Math.max(-30, Math.min(30, relativeBeta));
-      const clampedGamma = Math.max(-30, Math.min(30, relativeGamma));
+      // Limitar el rango de movimiento
+      relativeBeta = Math.max(-25, Math.min(25, relativeBeta));
+      relativeGamma = Math.max(-25, Math.min(25, relativeGamma));
 
-      // Aplicar rotación basada en la orientación del dispositivo
-      // Beta: inclinación adelante/atrás (-180 a 180)
-      // Gamma: inclinación izquierda/derecha (-90 a 90)
-      const rotationX = (clampedBeta / 30) * rotateAmplitude;
-      const rotationY = (clampedGamma / 30) * rotateAmplitude;
+      // Aplicar rotación
+      const rotationX = (relativeBeta / 25) * rotateAmplitude;
+      const rotationY = (relativeGamma / 25) * rotateAmplitude;
 
       rotateX.set(-rotationX);
       rotateY.set(rotationY);
     };
 
-    window.addEventListener('deviceorientation', handleOrientation);
+    window.addEventListener('deviceorientation', handleOrientation, true);
 
     return () => {
-      window.removeEventListener('deviceorientation', handleOrientation);
+      window.removeEventListener('deviceorientation', handleOrientation, true);
     };
-  }, [isMobile, gyroPermission, rotateAmplitude, rotateX, rotateY]);
+  }, [isMobile, gyroEnabled, rotateAmplitude, rotateX, rotateY]);
+
+  // Función para solicitar permiso en iOS
+  const requestGyroPermission = async () => {
+    if (typeof DeviceOrientationEvent !== 'undefined' && 
+        typeof DeviceOrientationEvent.requestPermission === 'function') {
+      try {
+        const permission = await DeviceOrientationEvent.requestPermission();
+        if (permission === 'granted') {
+          setGyroEnabled(true);
+          globalGyroEnabled = true;
+          setNeedsPermission(false);
+          // Notificar a todas las tarjetas
+          globalGyroListeners.forEach(listener => listener(true));
+        }
+      } catch (error) {
+        console.log('Error requesting permission:', error);
+      }
+    }
+  };
 
   function handleMouse(e) {
     if (!ref.current || isMobile) return;
@@ -178,21 +174,6 @@ export default function TiltedCard({
     rotateFigcaption.set(0);
   }
 
-  // Manejar toque en móvil para solicitar permiso en iOS
-  function handleTouch() {
-    if (!isMobile) return;
-    
-    if (typeof DeviceOrientationEvent !== 'undefined' && 
-        typeof DeviceOrientationEvent.requestPermission === 'function' &&
-        !gyroPermission) {
-      DeviceOrientationEvent.requestPermission()
-        .then(permission => {
-          setGyroPermission(permission === 'granted');
-        })
-        .catch(console.error);
-    }
-  }
-
   return (
     <figure
       ref={ref}
@@ -204,8 +185,17 @@ export default function TiltedCard({
       onMouseMove={handleMouse}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      onTouchStart={handleTouch}
     >
+      {/* Botón para activar giroscopio en iOS */}
+      {isMobile && needsPermission && !gyroEnabled && (
+        <button 
+          className="gyro-permission-btn"
+          onClick={requestGyroPermission}
+        >
+          Toca para activar efecto 3D
+        </button>
+      )}
+
       {showMobileWarning && !isMobile && (
         <div className="tilted-card-mobile-alert">
           Este efecto está optimizado para escritorio. Prueba en una pantalla grande.
