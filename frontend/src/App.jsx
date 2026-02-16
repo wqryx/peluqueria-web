@@ -383,7 +383,6 @@ function App() {
                       />
                     </AnimatedSection>
                   ))}
-                  ))}
                 </div>
               </section>
             </main>
