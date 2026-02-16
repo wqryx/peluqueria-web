@@ -34,16 +34,15 @@
   gap: 1.5rem;
   margin: 0;
   padding: 0;
+  min-width: 280px;
 }
 
 .navbar-links-left {
   justify-content: flex-end;
-  flex: 1;
 }
 
 .navbar-links-right {
   justify-content: flex-start;
-  flex: 1;
 }
 
 .navbar-links li {
