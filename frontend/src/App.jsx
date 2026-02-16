@@ -491,13 +491,16 @@ function App() {
                   referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
-            </div>
+              </div>
+            </AnimatedSection>
           </div>
         </section>
 
-        <footer id="contact" className="app-footer section-inner">
-          <p>Eneko Barber • Abierto de martes a sábado</p>
-        </footer>
+        <AnimatedSection animation="fade-up">
+          <footer id="contact" className="app-footer section-inner">
+            <p>Eneko Barber • Abierto de martes a sábado</p>
+          </footer>
+        </AnimatedSection>
       </div>
     </>
   )
