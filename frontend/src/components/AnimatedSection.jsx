@@ -12,24 +12,37 @@ export default function AnimatedSection({
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-          observer.unobserve(entry.target)
-        }
-      },
-      { threshold }
-    )
-
-    if (ref.current) {
-      observer.observe(ref.current)
-    }
-
-    return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current)
+    try {
+      if (!ref.current) return;
+      
+      // Check if IntersectionObserver is supported
+      if (typeof IntersectionObserver === 'undefined') {
+        setIsVisible(true);
+        return;
       }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              setIsVisible(true)
+              observer.unobserve(entry.target)
+            }
+          });
+        },
+        { threshold }
+      )
+
+      observer.observe(ref.current)
+
+      return () => {
+        if (ref.current) {
+          observer.unobserve(ref.current)
+        }
+      }
+    } catch (e) {
+      // If anything fails, just show the content
+      setIsVisible(true);
     }
   }, [threshold])
 
