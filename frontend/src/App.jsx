@@ -121,87 +121,97 @@ function App() {
         {/* Sección 2: Servicios */}
         <section id="services" className="section section-services">
           <div className="section-inner">
-            <header className="services-header">
-              <p className="services-eyebrow">Nuestros servicios</p>
-              <h1 className="services-title">
-                <ShinyText
-                  text="Servicios"
-                  speed={2}
-                  delay={0}
-                  color="#b5b5b5"
-                  shineColor="#ffffff"
-                  spread={120}
-                  direction="left"
-                  yoyo={false}
-                  pauseOnHover={false}
-                  disabled={false}
-                />
-              </h1>
-              <p className="services-subtitle">
-                Ofrecemos servicios profesionales de barbería con los mejores productos y técnicas.
-              </p>
-            </header>
+            <AnimatedSection animation="fade-up">
+              <header className="services-header">
+                <p className="services-eyebrow">Nuestros servicios</p>
+                <h1 className="services-title">
+                  <ShinyText
+                    text="Servicios"
+                    speed={2}
+                    delay={0}
+                    color="#b5b5b5"
+                    shineColor="#ffffff"
+                    spread={120}
+                    direction="left"
+                    yoyo={false}
+                    pauseOnHover={false}
+                    disabled={false}
+                  />
+                </h1>
+                <p className="services-subtitle">
+                  Ofrecemos servicios profesionales de barbería con los mejores productos y técnicas.
+                </p>
+              </header>
+            </AnimatedSection>
 
             <div className="services-grid">
-              <article className="service-card">
-                <div className="service-icon">✂</div>
-                <h3>Corte de Pelo</h3>
-                <p className="service-description">
-                  Corte de pelo profesional adaptado a tu estilo. Incluye lavado y acabado.
-                </p>
-                <div className="service-meta">
-                  <span className="service-price">14,00 €</span>
-                  <span className="service-separator" />
-                  <span className="service-time">30 min</span>
-                </div>
-              </article>
-
-              <div className="service-card-gradient-wrapper">
-                <article className="service-card service-card-featured">
-                  <div className="service-badge">Más popular</div>
+              <AnimatedSection animation="fade-up" delay={100}>
+                <article className="service-card">
                   <div className="service-icon">✂</div>
-                  <h3>Corte + Arreglo de Barba</h3>
+                  <h3>Corte de Pelo</h3>
                   <p className="service-description">
-                    Servicio completo: corte de pelo premium + perfilado y arreglo de barba.
+                    Corte de pelo profesional adaptado a tu estilo. Incluye lavado y acabado.
                   </p>
                   <div className="service-meta">
-                    <span className="service-price">24,00 €</span>
+                    <span className="service-price">14,00 €</span>
                     <span className="service-separator" />
-                    <span className="service-time">45 min</span>
+                    <span className="service-time">30 min</span>
                   </div>
                 </article>
-              </div>
+              </AnimatedSection>
 
-              <article className="service-card">
-                <div className="service-icon">✂</div>
-                <h3>Arreglo de Barba</h3>
-                <p className="service-description">
-                  Perfilado de barba con toalla caliente y acabado premium.
-                </p>
-                <div className="service-meta">
-                  <span className="service-price">10,00 €</span>
-                  <span className="service-separator" />
-                  <span className="service-time">15 min</span>
+              <AnimatedSection animation="fade-up" delay={200}>
+                <div className="service-card-gradient-wrapper">
+                  <article className="service-card service-card-featured">
+                    <div className="service-badge">Más popular</div>
+                    <div className="service-icon">✂</div>
+                    <h3>Corte + Arreglo de Barba</h3>
+                    <p className="service-description">
+                      Servicio completo: corte de pelo premium + perfilado y arreglo de barba.
+                    </p>
+                    <div className="service-meta">
+                      <span className="service-price">24,00 €</span>
+                      <span className="service-separator" />
+                      <span className="service-time">45 min</span>
+                    </div>
+                  </article>
                 </div>
-              </article>
+              </AnimatedSection>
+
+              <AnimatedSection animation="fade-up" delay={300}>
+                <article className="service-card">
+                  <div className="service-icon">✂</div>
+                  <h3>Arreglo de Barba</h3>
+                  <p className="service-description">
+                    Perfilado de barba con toalla caliente y acabado premium.
+                  </p>
+                  <div className="service-meta">
+                    <span className="service-price">10,00 €</span>
+                    <span className="service-separator" />
+                    <span className="service-time">15 min</span>
+                  </div>
+                </article>
+              </AnimatedSection>
             </div>
 
-            <div className="services-cta-wrapper">
-              <button className="services-cta-button">
-                <ShinyText
-                  text="Ver disponibilidad y reservar"
-                  speed={2}
-                  delay={0}
-                  color="#b5b5b5"
-                  shineColor="#ffffff"
-                  spread={120}
-                  direction="left"
-                  yoyo={false}
-                  pauseOnHover={false}
-                  disabled={false}
-                />
-              </button>
-            </div>
+            <AnimatedSection animation="fade-up" delay={400}>
+              <div className="services-cta-wrapper">
+                <button className="services-cta-button">
+                  <ShinyText
+                    text="Ver disponibilidad y reservar"
+                    speed={2}
+                    delay={0}
+                    color="#b5b5b5"
+                    shineColor="#ffffff"
+                    spread={120}
+                    direction="left"
+                    yoyo={false}
+                    pauseOnHover={false}
+                    disabled={false}
+                  />
+                </button>
+              </div>
+            </AnimatedSection>
           </div>
         </section>
 
